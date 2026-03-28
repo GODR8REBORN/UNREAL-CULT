@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNREAL CULT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {background:#050505; color:white; font-family:'Orbitron', sans-serif; overflow-x:hidden;}
+
+/* NAV */
+nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 50px; border-bottom:1px solid #111; position:sticky; top:0; background:#050505; z-index:10;
+}
+nav h1 {letter-spacing:6px; font-weight:bold; font-size:28px; color:#ff00ff; text-shadow:0 0 10px #ff00ff;}
+nav a {color:white; margin-left:25px; font-weight:bold; transition:0.3s; position:relative;}
+nav a::after {
+    content:''; position:absolute; width:0; height:2px; bottom:-3px; left:0; background:#ff00ff; transition:0.3s;
+}
+nav a:hover::after {width:100%;}
+nav a:hover {color:#ff00ff;}
+
+/* HERO */
+.hero {
+    height:90vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    background:linear-gradient(180deg,#000,#050505); position:relative;
+}
+.hero h2 {font-size:60px; margin-bottom:15px; color:#ff00ff; text-shadow:0 0 20px #ff00ff; animation: neon-glow 2s infinite alternate;}
+.hero p {opacity:0.7; margin-bottom:25px; font-size:20px;}
+.hero button {
+    padding:15px 35px; border:none; background:#ff00ff; color:black; cursor:pointer; font-weight:bold;
+    font-size:18px; border-radius:6px; box-shadow:0 0 15px #ff00ff; transition:0.3s;
+}
+.hero button:hover {box-shadow:0 0 30px #ff00ff; transform:scale(1.05);}
+
+/* SEKCIA */
+.section {padding:80px 40px; text-align:center; position:relative;}
+.section h2 {color:#ff00ff; margin-bottom:50px; font-size:36px; text-shadow:0 0 10px #ff00ff;}
+
+/* PRODUCTS */
+.products {display:flex; flex-wrap:wrap; justify-content:center; gap:30px;}
+.card {
+    background:#0a0a0a; border:1px solid #111; padding:20px; width:280px; transition:0.3s;
+    position:relative; overflow:hidden; border-radius:10px; box-shadow:0 0 15px rgba(255,0,255,0.3);
+}
+.card:hover {transform:translateY(-10px); border-color:#ff00ff; box-shadow:0 0 30px #ff00ff;}
+.card img {width:100%; border-radius:8px;}
+.card h3 {margin:15px 0; color:#ff00ff; text-shadow:0 0 10px #ff00ff;}
+.card p {margin-bottom:10px; opacity:0.85;}
+.card button {
+    padding:12px; background:#ff00ff; border:none; cursor:pointer; font-weight:bold; width:100%;
+    border-radius:5px; transition:0.3s; box-shadow:0 0 10px #ff00ff;
+}
+.card button:hover {background:#cc00cc; transform:scale(1.05); box-shadow:0 0 20px #cc00cc;}
+
+/* FORM INPUTS */
+input, select {width:100%; padding:8px; margin-bottom:10px; border:none; border-radius:4px; background:#111; color:white;}
+input::placeholder {color:#888;}
+select {background:#111; color:white;}
+
+/* ABOUT */
+.about {max-width:600px; margin:auto; opacity:0.8; line-height:1.5;}
+
+/* CONTACT */
+#contact p {margin-bottom:10px; font-size:16px;}
+
+/* FOOTER */
+footer {border-top:1px solid #111; padding:30px; text-align:center; opacity:0.5; color:#888;}
+
+/* ANIMACIE */
+@keyframes neon-glow {
+    0%, 100% {text-shadow:0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff;}
+    50% {text-shadow:0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <h1>UNREAL CULT</h1>
+    <div>
+        <a href="#">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>GØDR COLLECTION</h2>
+    <p>Underground energy. UNREAL vibes.</p>
+    <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="shop">
+    <h2>FEATURED PRODUCTS</h2>
+    <div class="products">
+
+        <!-- GØDR ROSE -->
+        <div class="card">
+            <img src="https://img.kwcdn.com/product/fancy/f4cf09dc-88b7-4519-a089-6313cb5b48a0.jpg?imageView2/2/w/800/q/70/format/avif" alt="GØDR ROSE">
+            <h3>GØDR ROSE</h3>
+            <p>€20</p>
+            <p>Men’s dark hardcore tee with dropped shoulders, bold edgy design, perfect for rave nights and techno events.</p>
+            <form action="https://paypal.me/Trewi5?locale.x=en_US&country.x=SK" method="post" target="_blank">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="address" placeholder="Shipping Address" required>
+                <select name="courier">
+                    <option value="UPS">UPS</option>
+                    <option value="DHL">DHL</option>
+                    <option value="Post">Post</option>
+                </select>
+                <button type="submit">BUY</button>
+            </form>
+        </div>
+
+        <!-- GØDR WING -->
+        <div class="card">
+            <img src="https://img.kwcdn.com/product/fancy/21e79b80-2fba-4929-baa9-f43f36b79b2a.jpg?imageView2/2/w/800/q/70/format/avif" alt="GØDR WING">
+            <h3>GØDR WING</h3>
+            <p>€20</p>
+            <p>Gothic wing-shaped tee with dropped shoulders, comfortable fit, perfect for street style and techno nights.</p>
+            <form action="https://paypal.me/Trewi5?locale.x=en_US&country.x=SK" method="post" target="_blank">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="address" placeholder="Shipping Address" required>
+                <select name="courier">
+                    <option value="UPS">UPS</option>
+                    <option value="DHL">DHL</option>
+                    <option value="Post">Post</option>
+                </select>
+                <button type="submit">BUY</button>
+            </form>
+        </div>
+
+        <!-- GØDR HEXcyber -->
+        <div class="card">
+            <img src="https://img.kwcdn.com/product/open/93ded978113a4d24a0f6491ab0731442-goods.jpeg?imageView2/2/w/800/q/70/format/avif" alt="GØDR HEXcyber">
+            <h3>GØDR HEXcyber</h3>
+            <p>€20</p>
+            <p>Gothic geometric print tee, street style, loose fit with dropped shoulders, perfect for everyday wear and techno vibes.</p>
+            <form action="https://paypal.me/Trewi5?locale.x=en_US&country.x=SK" method="post" target="_blank">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="address" placeholder="Shipping Address" required>
+                <select name="courier">
+                    <option value="UPS">UPS</option>
+                    <option value="DHL">DHL</option>
+                    <option value="Post">Post</option>
+                </select>
+                <button type="submit">BUY</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <h2>ABOUT UNREAL CULT</h2>
+    <p class="about">
+        UNREAL CULT is more than clothing. It’s underground techno energy, raw, bold, and limitless.  
+        Inspired by rave culture, built for those who live the night and never stop.
+    </p>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <h2>CONTACT</h2>
+    <p>Email: alexpolakovsky@email.com</p>
+    <p>Instagram: @godr_live</p>
+</section>
+
+<footer>
+    <p>© 2026 UNREAL CULT</p>
+</footer>
+
+</body>
+</html>
